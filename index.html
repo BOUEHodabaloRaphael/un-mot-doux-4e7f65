@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1a0a0f">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Pour Rébeca ❤️">
+  <meta property="og:description" content="J'ai quelque chose à te dire, mon amour…">
+  <meta property="og:image" content="https://bouehodabaloraphael.github.io/un-mot-doux-4e7f65/apercu.jpg">
+  <meta name="description" content="Un message d'amour pour Rébeca.">
+  <title>Pour Rébeca ❤️</title>
+
+  <!--
+    Polices élégantes (Google Fonts).
+    Elles sont chargées SANS bloquer l'affichage : hors ligne, le site
+    s'ouvre immédiatement avec les polices de secours (Georgia / cursive).
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap"
+        media="print" onload="this.media='all'">
+  <noscript>
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap">
+  </noscript>
+
+  <style>
+    /* ============================================================
+       1. VARIABLES & RÉINITIALISATION
+       ============================================================ */
+    :root {
+      --bordeaux: #5a0f1e;
+      --bordeaux-clair: #7c1830;
+      --rose: #f4c2c2;
+      --rose-clair: #ffe9e6;
+      --dore: #d4af37;
+      --nuit: #1a0a0f;
+      --duree-fondu: 0.6s; /* durée d'un fondu (à faire correspondre à DELAI_FONDU dans le script) */
+      --serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --script: 'Great Vibes', 'Brush Script MT', 'Segoe Script', cursive;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    /* Permet de masquer proprement n'importe quel élément avec l'attribut HTML "hidden" */
+    [hidden] {
+      display: none !important;
+    }
+
+    html,
+    body {
+      height: 100%;
+      margin: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden; /* chaque écran gère son propre défilement */
+      color: var(--rose);
+      font-family: var(--serif);
+      background:
+        radial-gradient(1100px 750px at 50% -15%, rgba(124, 24, 48, 0.85) 0%, rgba(90, 15, 30, 0) 62%),
+        radial-gradient(800px 650px at 100% 105%, rgba(90, 15, 30, 0.8) 0%, rgba(90, 15, 30, 0) 60%),
+        radial-gradient(700px 600px at 0% 100%, rgba(64, 12, 26, 0.9) 0%, rgba(64, 12, 26, 0) 60%),
+        var(--nuit);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Vignette sombre et douce autour de l'écran */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, transparent 55%, rgba(10, 3, 6, 0.55) 100%);
+    }
+
+    ::selection {
+      background: rgba(212, 175, 55, 0.35);
+      color: #ffffff;
+    }
+
+    /* ============================================================
+       2. CŒURS FLOTTANTS EN ARRIÈRE-PLAN
+       ============================================================ */
+    .ciel,
+    .coeurs-eleves {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ciel__coeur {
+      position: absolute;
+      bottom: -12vh;
+      line-height: 1;
+      color: var(--rose);
+      text-shadow: 0 0 14px currentColor;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: monter var(--duree, 20s) linear var(--retard, 0s) infinite;
+    }
+
+    @keyframes monter {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 0;
+      }
+      8% {
+        opacity: var(--opacite, 0.4);
+      }
+      88% {
+        opacity: var(--opacite, 0.4);
+      }
+      100% {
+        transform: translate3d(var(--derive, 30px), -125vh, 0) rotate(var(--rotation, 20deg));
+        opacity: 0;
+      }
+    }
+
+    /* Petits cœurs qui s'élèvent à la fin (une seule fois chacun) */
+    .coeur-eleve {
+      position: absolute;
+      bottom: -10vh;
+      line-height: 1;
+      color: var(--rose);
+      text-shadow: 0 0 12px currentColor;
+      user-select: none;
+      will-change: transform, opacity;
+      animation: s-elever var(--duree, 9s) cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
+    }
+
+    @keyframes s-elever {
+      0% {
+        transform: translate3d(0, 0, 0) scale(0.6);
+        opacity: 0;
+      }
+      12% {
+        opacity: var(--opacite, 0.6);
+      }
+      75% {
+        opacity: var(--opacite, 0.6);
+      }
+      100% {
+        transform: translate3d(var(--derive, 0px), -118vh, 0) scale(1) rotate(var(--rotation, 15deg));
+        opacity: 0;
+      }
+    }
+
+    /* ============================================================
+       3. ÉCRANS & TRANSITIONS EN FONDU
+       ============================================================ */
+    .ecran {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      padding: clamp(1rem, 4vw, 3rem);
+      padding-top: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-top));
+      padding-bottom: max(clamp(1rem, 4vw, 3rem), env(safe-area-inset-bottom));
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity var(--duree-fondu) ease, visibility 0s linear 0s;
+    }
+
+    /* État « caché » : l'écran s'efface puis devient invisible et inactif */
+    .ecran--cache {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity var(--duree-fondu) ease, visibility 0s linear var(--duree-fondu);
+    }
+
+    /* ============================================================
+       4. ÉTAPE 1 — ÉCRAN D'ACCUEIL
+       ============================================================ */
+    .accueil__contenu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1rem, 3.2vh, 1.9rem);
+      margin: auto; /* centrage vertical + horizontal, sans piéger le défilement */
+      text-align: center;
+      animation: apparition 1.6s ease both;
+    }
+
+    @keyframes apparition {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .accueil__titre {
+      margin: 0;
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(2.7rem, 7vw + 0.8rem, 4.8rem);
+      line-height: 1.05;
+      color: var(--rose-clair);
+      text-shadow:
+        0 0 28px rgba(244, 194, 194, 0.35),
+        0 0 60px rgba(212, 175, 55, 0.18);
+    }
+
+    .accueil__sous-titre {
+      margin: -0.5rem 0 0;
+      font-size: clamp(0.68rem, 0.5vw + 0.55rem, 0.85rem);
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(212, 175, 55, 0.88);
+    }
+
+    /* Petit ornement doré : ——— ♥ ——— */
+    .ornement {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      width: min(220px, 55vw);
+      margin-top: -0.3rem;
+      font-size: 0.78rem;
+      color: var(--dore);
+      opacity: 0.85;
+    }
+
+    .ornement::before,
+    .ornement::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0), rgba(212, 175, 55, 0.7));
+    }
+
+    .ornement::after {
+      background: linear-gradient(90deg, rgba(212, 175, 55, 0.7), rgba(212, 175, 55, 0));
+    }
+
+    /* Enveloppe du bouton : porte la pulsation pour ne pas gêner le survol */
+    .bouton-aura {
+      display: inline-block;
+      margin-top: clamp(0.2rem, 1.2vh, 0.8rem);
+      animation: respiration 3.2s ease-in-out infinite;
+    }
+
+    @keyframes respiration {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.035);
+      }
+    }
+
+    .bouton-amour {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.9rem, 2.3vw, 1.15rem) clamp(1.3rem, 5vw, 2.8rem);
+      border: 1px solid rgba(212, 175, 55, 0.7);
+      border-radius: 999px;
+      background:
+        radial-gradient(120% 160% at 20% 0%, rgba(255, 233, 230, 0.16) 0%, rgba(255, 233, 230, 0) 45%),
+        linear-gradient(140deg, #7c1830 0%, #5a0f1e 55%, #3d0a16 100%);
+      color: var(--rose-clair);
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(0.95rem, 2.2vw + 0.45rem, 1.3rem);
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+      white-space: nowrap;
+      cursor: pointer;
+      overflow: hidden;
+      isolation: isolate;
+      box-shadow:
+        0 14px 40px rgba(0, 0, 0, 0.45),
+        0 0 34px rgba(124, 24, 48, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      transition:
+        transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.4s ease,
+        filter 0.4s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Reflet lumineux qui balaie doucement le bouton */
+    .bouton-amour::before {
+      content: "";
+      position: absolute;
+      top: -20%;
+      left: -70%;
+      z-index: 0;
+      width: 45%;
+      height: 140%;
+      background: linear-gradient(
+        100deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.28) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: skewX(-20deg);
+      animation: reflet 5.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes reflet {
+      0%, 55% {
+        left: -70%;
+      }
+      85%, 100% {
+        left: 130%;
+      }
+    }
+
+    .bouton-amour__texte {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bouton-amour:hover,
+    .bouton-amour:focus-visible {
+      transform: scale(1.05);
+      filter: brightness(1.1);
+      box-shadow:
+        0 18px 50px rgba(0, 0, 0, 0.5),
+        0 0 52px rgba(244, 194, 194, 0.4),
+        inset 0 0 0 1px rgba(212, 175, 55, 0.85);
+    }
+
+    .bouton-amour:focus-visible {
+      outline: 2px solid var(--dore);
+      outline-offset: 4px;
+    }
+
+    .bouton-amour:active {
+      transform: scale(0.97);
+      transition-duration: 0.12s;
+    }
+
+    /* ============================================================
+       5. ÉTAPE 3 — LA LETTRE & L'EFFET MACHINE À ÉCRIRE
+       ============================================================ */
+    /* Enveloppe de la lettre et de la galerie de souvenirs */
+    .message-contenu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(1.8rem, 5vh, 3rem);
+      width: min(100%, 720px);
+      margin: auto;
+    }
+
+    /* Dès qu'il y a des photos, on aligne le contenu en haut :
+       la galerie se dévoile dessous sans jamais faire sauter la lettre. */
+    .message-contenu--avec-souvenirs {
+      margin: 0 auto;
+    }
+
+    .lettre {
+      position: relative;
+      width: 100%;
+      padding: clamp(1.4rem, 3.5vh, 2.4rem) clamp(1.3rem, 5vw, 3.2rem);
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      border-radius: clamp(16px, 2.5vw, 24px);
+      background:
+        radial-gradient(120% 100% at 0% 0%, rgba(124, 24, 48, 0.35) 0%, rgba(124, 24, 48, 0) 55%),
+        linear-gradient(160deg, rgba(42, 12, 22, 0.8) 0%, rgba(26, 10, 15, 0.74) 100%);
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.55),
+        0 0 60px rgba(90, 15, 30, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      -webkit-backdrop-filter: blur(8px);
+      backdrop-filter: blur(8px);
+      overflow: hidden;
+    }
+
+    /* Fin liseré doré en haut de la lettre */
+    .lettre::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 1px;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(212, 175, 55, 0),
+        rgba(212, 175, 55, 0.75),
+        rgba(212, 175, 55, 0)
+      );
+    }
+
+    .lettre__message {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(1rem, 0.45vw + 0.9rem, 1.3rem);
+      line-height: 1.85;
+      letter-spacing: 0.012em;
+      color: #f9dcdc;
+      text-align: left;
+      white-space: pre-wrap; /* conserve les retours à la ligne du message */
+      overflow-wrap: break-word;
+      text-shadow: 0 0 22px rgba(244, 194, 194, 0.16);
+      min-height: 1.85em;
+    }
+
+    .curseur {
+      display: inline-block;
+      width: 0.09em;
+      min-width: 2px;
+      height: 1.05em;
+      margin-left: 0.08em;
+      vertical-align: -0.16em;
+      border-radius: 2px;
+      background: var(--rose);
+      box-shadow: 0 0 10px rgba(244, 194, 194, 0.8);
+      opacity: 1;
+      animation: clignoter 0.85s steps(1, end) infinite;
+      transition: opacity 1.1s ease 0.5s;
+    }
+
+    @keyframes clignoter {
+      0%, 49% {
+        opacity: 1;
+      }
+      50%, 100% {
+        opacity: 0;
+      }
+    }
+
+    /* Une fois le message terminé, le curseur s'efface en douceur */
+    .curseur--fini {
+      animation: none;
+      opacity: 0;
+    }
+
+    /* ============================================================
+       6. ÉTAPE 4 — LE CŒUR QUI BAT & LA PHRASE FINALE
+       ============================================================ */
+    .final {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.35rem, 1.2vh, 0.8rem);
+      margin-top: clamp(0.9rem, 2.5vh, 1.6rem);
+      padding-top: clamp(0.9rem, 2.5vh, 1.4rem);
+      border-top: 1px solid rgba(212, 175, 55, 0.16);
+      text-align: center;
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 1.4s ease, transform 1.4s ease;
+    }
+
+    .final--visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .coeur {
+      position: relative;
+      width: clamp(64px, 10vw, 96px);
+      aspect-ratio: 100 / 92;
+      transform-origin: 50% 55%;
+      filter:
+        drop-shadow(0 0 16px rgba(244, 194, 194, 0.45))
+        drop-shadow(0 6px 22px rgba(150, 20, 45, 0.55));
+      animation: battement 1.9s ease-in-out infinite;
+    }
+
+    /* Halo doux derrière le cœur */
+    .coeur::before {
+      content: "";
+      position: absolute;
+      inset: -48%;
+      z-index: -1;
+      border-radius: 50%;
+      pointer-events: none;
+      background: radial-gradient(circle, rgba(244, 194, 194, 0.3) 0%, rgba(244, 194, 194, 0) 65%);
+      animation: halo 1.9s ease-in-out infinite;
+    }
+
+    .coeur__svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Double battement de cœur */
+    @keyframes battement {
+      0%, 100% {
+        transform: scale(1);
+      }
+      12% {
+        transform: scale(1.13);
+      }
+      24% {
+        transform: scale(1);
+      }
+      36% {
+        transform: scale(1.09);
+      }
+      50% {
+        transform: scale(1);
+      }
+    }
+
+    @keyframes halo {
+      0%, 100% {
+        transform: scale(0.92);
+        opacity: 0.65;
+      }
+      12% {
+        transform: scale(1.08);
+        opacity: 1;
+      }
+      24% {
+        transform: scale(0.95);
+        opacity: 0.7;
+      }
+      36% {
+        transform: scale(1.05);
+        opacity: 0.95;
+      }
+      50% {
+        transform: scale(0.92);
+        opacity: 0.65;
+      }
+    }
+
+    .final__phrase {
+      margin: 0;
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(2.3rem, 6vw, 3.6rem);
+      line-height: 1.15;
+      letter-spacing: 0.01em;
+      color: var(--rose-clair);
+      text-shadow:
+        0 0 22px rgba(244, 194, 194, 0.45),
+        0 0 46px rgba(212, 175, 55, 0.25);
+    }
+
+    /* Petit bouton discret sous « Je t'aime » pour aller voir les souvenirs */
+    .final__indice {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45em;
+      margin: 0.15rem 0 0;
+      padding: 0.3rem 0.2rem;
+      border: 0;
+      background: none;
+      font-family: var(--serif);
+      font-size: clamp(0.8rem, 0.35vw + 0.72rem, 0.95rem);
+      font-style: italic;
+      letter-spacing: 0.05em;
+      color: rgba(244, 194, 194, 0.78);
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 1.2s ease 0.9s, color 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .final--visible .final__indice {
+      opacity: 1;
+    }
+
+    .final__indice:hover,
+    .final__indice:focus-visible {
+      color: var(--rose-clair);
+      outline: none;
+      text-decoration: underline;
+      text-decoration-color: rgba(212, 175, 55, 0.7);
+      text-underline-offset: 4px;
+    }
+
+    .final__fleche {
+      display: inline-block;
+      color: var(--dore);
+      animation: descend 1.9s ease-in-out infinite;
+    }
+
+    @keyframes descend {
+      0%, 100% {
+        transform: translateY(0);
+        opacity: 0.65;
+      }
+      50% {
+        transform: translateY(4px);
+        opacity: 1;
+      }
+    }
+
+    /* ============================================================
+       7. NOS SOUVENIRS — GALERIE DE POLAROÏDS
+       ============================================================ */
+    .souvenirs {
+      width: 100%;
+      text-align: center;
+      scroll-margin-top: clamp(1rem, 4vw, 2.5rem);
+    }
+
+    .souvenirs__titre {
+      margin: 0 0 clamp(1.2rem, 3vh, 1.9rem);
+      font-family: var(--script);
+      font-weight: 400;
+      font-size: clamp(2.1rem, 5vw, 3.1rem);
+      line-height: 1.1;
+      color: var(--rose-clair);
+      text-shadow:
+        0 0 24px rgba(244, 194, 194, 0.35),
+        0 0 44px rgba(212, 175, 55, 0.16);
+      animation: titre-souvenirs 1.2s ease both;
+    }
+
+    .souvenirs__titre::after {
+      content: "♥";
+      display: block;
+      margin-top: 0.25rem;
+      font-family: var(--serif);
+      font-size: 0.62rem;
+      color: var(--dore);
+      opacity: 0.85;
+    }
+
+    @keyframes titre-souvenirs {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .souvenirs__grille {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: clamp(1.2rem, 3.2vw, 2.1rem) clamp(0.9rem, 2.6vw, 1.7rem);
+      margin: 0;
+      padding: 0.5rem 0.3rem 0.8rem;
+      list-style: none;
+    }
+
+    /* Chaque photo apparaît l'une après l'autre en douceur */
+    .souvenir {
+      opacity: 0;
+      animation: souvenir-apparait 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--i, 0) * 110ms + 180ms);
+    }
+
+    @keyframes souvenir-apparait {
+      from {
+        opacity: 0;
+        transform: translateY(24px) scale(0.96);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Le cadre « polaroïd » : fond crème, légende manuscrite, léger décalage */
+    .polaroid {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      padding: clamp(7px, 1vw, 11px) clamp(7px, 1vw, 11px) 0;
+      border: 0;
+      border-radius: 4px;
+      background: linear-gradient(160deg, #fdf8f0 0%, #f5ebdd 100%);
+      box-shadow:
+        0 16px 34px rgba(0, 0, 0, 0.48),
+        0 2px 5px rgba(0, 0, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      color: #6d1426;
+      font-family: var(--script);
+      text-align: center;
+      cursor: pointer;
+      transform: rotate(var(--angle, 0deg));
+      transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .polaroid:hover,
+    .polaroid:focus-visible {
+      transform: rotate(0deg) translateY(-7px) scale(1.035);
+      box-shadow:
+        0 26px 50px rgba(0, 0, 0, 0.55),
+        0 0 34px rgba(244, 194, 194, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .polaroid:focus-visible {
+      outline: 2px solid var(--dore);
+      outline-offset: 4px;
+    }
+
+    .polaroid:active {
+      transform: rotate(0deg) translateY(-2px) scale(0.99);
+      transition-duration: 0.15s;
+    }
+
+    .polaroid__photo {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 2px;
+      background: #2a1520;
+    }
+
+    .polaroid__photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 22%;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .polaroid:hover .polaroid__photo img,
+    .polaroid:focus-visible .polaroid__photo img {
+      transform: scale(1.05);
+    }
+
+    .polaroid__legende {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: clamp(2.5rem, 5.5vw, 3rem);
+      padding: 0.4rem 0.25rem 0.25rem;
+      font-size: clamp(1.05rem, 1.1vw + 0.72rem, 1.4rem);
+      line-height: 1.15;
+      overflow-wrap: break-word;
+    }
+
+    /* ============================================================
+       8. VISIONNEUSE — LA PHOTO EN PLEIN ÉCRAN
+       ============================================================ */
+    .visionneuse {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(0.6rem, 2vw, 1.6rem);
+      padding: clamp(1rem, 4vw, 2.5rem);
+      background: rgba(12, 4, 8, 0.92);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      animation: voile-apparait 0.35s ease both;
+    }
+
+    @keyframes voile-apparait {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .visionneuse__contenu {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(0.8rem, 2vh, 1.3rem);
+      max-width: min(88vw, 820px);
+      max-height: 100%;
+      margin: 0;
+      animation: photo-apparait 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes photo-apparait {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .visionneuse__image {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 74vh;
+      max-height: 74dvh;
+      border: 8px solid #fbf5ec;
+      border-radius: 3px;
+      background: #2a1520;
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.7),
+        0 0 0 1px rgba(212, 175, 55, 0.28);
+    }
+
+    /* Petite transition douce quand on passe d'une photo à l'autre */
+    .visionneuse__image--change {
+      animation: photo-change 0.4s ease both;
+    }
+
+    @keyframes photo-change {
+      from {
+        opacity: 0.25;
+        transform: scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .visionneuse__legende {
+      font-family: var(--script);
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.15;
+      text-align: center;
+      color: var(--rose-clair);
+      text-shadow: 0 0 22px rgba(244, 194, 194, 0.4);
+    }
+
+    .visionneuse__fermer,
+    .visionneuse__nav {
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      width: clamp(42px, 6vw, 52px);
+      height: clamp(42px, 6vw, 52px);
+      padding: 0;
+      border: 1px solid rgba(212, 175, 55, 0.65);
+      border-radius: 50%;
+      background: rgba(90, 15, 30, 0.75);
+      color: var(--rose-clair);
+      font-family: var(--serif);
+      font-size: clamp(1.4rem, 3vw, 1.9rem);
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .visionneuse__fermer:hover,
+    .visionneuse__nav:hover {
+      background: var(--bordeaux-clair);
+      transform: scale(1.08);
+      box-shadow: 0 0 24px rgba(244, 194, 194, 0.3);
+    }
+
+    .visionneuse__fermer:focus-visible,
+    .visionneuse__nav:focus-visible {
+      outline: 2px solid var(--dore);
+      outline-offset: 3px;
+    }
+
+    .visionneuse__fermer {
+      position: absolute;
+      top: max(0.9rem, env(safe-area-inset-top));
+      right: clamp(0.9rem, 3vw, 1.6rem);
+    }
+
+    .visionneuse__nav--prec,
+    .visionneuse__nav--suiv {
+      user-select: none;
+    }
+
+    /* ============================================================
+       9. ACCESSIBILITÉ — MOUVEMENT RÉDUIT
+       ============================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      .accueil__contenu,
+      .bouton-aura,
+      .bouton-amour::before,
+      .coeur,
+      .coeur::before,
+      .final__fleche,
+      .souvenirs__titre,
+      .visionneuse,
+      .visionneuse__contenu,
+      .visionneuse__image--change {
+        animation: none;
+      }
+
+      .souvenir {
+        animation: none;
+        opacity: 1;
+      }
+    }
+
+    /* ============================================================
+       10. RESPONSIVE — PETITS ÉCRANS
+       ============================================================ */
+    @media (max-width: 560px) {
+      .souvenirs__grille {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.15rem 0.8rem;
+      }
+
+      .visionneuse {
+        gap: 0;
+      }
+
+      .visionneuse__contenu {
+        max-width: 100%;
+      }
+
+      .visionneuse__image {
+        max-height: 66vh;
+        max-height: 66dvh;
+        border-width: 6px;
+      }
+
+      /* Les flèches passent en bas, de part et d'autre de la légende */
+      .visionneuse__nav {
+        position: absolute;
+        bottom: max(1rem, env(safe-area-inset-bottom));
+      }
+
+      .visionneuse__nav--prec {
+        left: 16%;
+      }
+
+      .visionneuse__nav--suiv {
+        right: 16%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Cœurs flottants en arrière-plan (générés par le script) -->
+  <div class="ciel" id="ciel" aria-hidden="true"></div>
+
+  <!-- Petits cœurs qui s'élèvent depuis le bas à la fin (générés par le script) -->
+  <div class="coeurs-eleves" id="coeursEleves" aria-hidden="true"></div>
+
+  <!-- ============================================================
+       ÉTAPE 1 — ÉCRAN D'ACCUEIL
+       ============================================================ -->
+  <section class="ecran ecran--accueil" id="ecranAccueil" aria-label="Écran d'accueil">
+    <div class="accueil__contenu">
+      <h1 class="accueil__titre">Pour Rébeca</h1>
+      <p class="accueil__sous-titre">Écrite avec le cœur</p>
+      <div class="ornement" aria-hidden="true">♥</div>
+
+      <div class="bouton-aura">
+        <button class="bouton-amour" id="boutonOuvrir" type="button">
+          <span class="bouton-amour__texte">Clique ici mon amour 💌</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ÉTAPES 3 & 4 — LE MESSAGE D'AMOUR, LE FINAL ET NOS SOUVENIRS
+       ============================================================ -->
+  <section class="ecran ecran--message ecran--cache" id="ecranMessage" aria-label="Message d'amour" aria-hidden="true">
+    <div class="message-contenu" id="contenuMessage">
+      <article class="lettre">
+        <!-- Le texte est écrit lettre par lettre par le script -->
+        <p class="lettre__message"><span id="texteMessage"></span><span class="curseur" id="curseur" aria-hidden="true"></span></p>
+
+        <!-- Bloc final révélé en fondu à la fin de l'écriture -->
+        <div class="final" id="blocFinal" aria-hidden="true">
+          <div class="coeur" aria-hidden="true">
+            <svg class="coeur__svg" viewBox="0 0 100 92" focusable="false" aria-hidden="true">
+              <defs>
+                <radialGradient id="degradeCoeur" cx="35%" cy="28%" r="85%">
+                  <stop offset="0%" stop-color="#ffe3e6"/>
+                  <stop offset="38%" stop-color="#f4a3ae"/>
+                  <stop offset="72%" stop-color="#d94a63"/>
+                  <stop offset="100%" stop-color="#8f1230"/>
+                </radialGradient>
+              </defs>
+              <path d="M50 89 C 20 68, 3 50, 3 29 C 3 13, 15 3, 29 3 C 38 3, 46 8, 50 16 C 54 8, 62 3, 71 3 C 85 3, 97 13, 97 29 C 97 50, 80 68, 50 89 Z"
+                    fill="url(#degradeCoeur)"/>
+              <ellipse cx="27" cy="22" rx="9" ry="5" fill="rgba(255,255,255,0.4)" transform="rotate(-32 27 22)"/>
+              <ellipse cx="76" cy="20" rx="3.2" ry="2" fill="rgba(255,255,255,0.28)" transform="rotate(28 76 20)"/>
+            </svg>
+          </div>
+          <p class="final__phrase">Je t'aime ❤️</p>
+
+          <!-- Affiché uniquement si des photos sont configurées plus bas -->
+          <button class="final__indice" id="indiceSouvenirs" type="button" hidden>
+            Voir nos souvenirs
+            <span class="final__fleche" aria-hidden="true">↓</span>
+          </button>
+        </div>
+      </article>
+
+      <!-- Galerie de polaroïds : remplie par le script à partir de la constante PHOTOS -->
+      <section class="souvenirs" id="souvenirs" aria-label="Nos souvenirs" hidden>
+        <h2 class="souvenirs__titre">Nos souvenirs</h2>
+        <ul class="souvenirs__grille" id="grilleSouvenirs"></ul>
+      </section>
+    </div>
+  </section>
+
+  <!-- Visionneuse plein écran : s'ouvre au clic sur un polaroïd -->
+  <div class="visionneuse" id="visionneuse" role="dialog" aria-modal="true" aria-label="Photo agrandie" hidden>
+    <button class="visionneuse__nav visionneuse__nav--prec" id="visionneusePrec" type="button" aria-label="Photo précédente">‹</button>
+
+    <figure class="visionneuse__contenu">
+      <img class="visionneuse__image" id="visionneuseImage" src="" alt="">
+      <figcaption class="visionneuse__legende" id="visionneuseLegende"></figcaption>
+    </figure>
+
+    <button class="visionneuse__nav visionneuse__nav--suiv" id="visionneuseSuiv" type="button" aria-label="Photo suivante">›</button>
+    <button class="visionneuse__fermer" id="visionneuseFermer" type="button" aria-label="Fermer la photo">×</button>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* ============================================================
+       MODIFIER ICI LE MESSAGE
+       ------------------------------------------------------------
+       Écris ton message entre les deux accents graves (`).
+       Les retours à la ligne et les émojis sont conservés.
+       ============================================================ */
+    const MESSAGE = `Rébeca, mon amour…
+
+Tu es la plus belle chose qui soit arrivée dans ma vie.
+Chaque jour passé avec toi est un cadeau que je chéris.
+Tu es ma force, ma douceur, mon bonheur.
+
+Tu es la femme de ma vie.
+Tu es mon tout.
+
+Je t'aime, plus que tout. ❤️`;
+
+    /* ============================================================
+       MODIFIER ICI LES PHOTOS
+       ------------------------------------------------------------
+       Les images se trouvent dans le dossier « photos » (à côté de index.html).
+       Pour ajouter une photo : dépose le fichier dans ce dossier, puis ajoute
+       une ligne { fichier: 'photos/nom-du-fichier.jpg', legende: 'Ton texte' }.
+       Pour retirer une photo : supprime simplement sa ligne.
+       Si la liste est vide, la galerie n'apparaît pas du tout.
+       ============================================================ */
+    const PHOTOS = [
+      { fichier: '1.bin', legende: 'Toi et moi, pour la vie' },
+      { fichier: '2.bin', legende: 'Mon soleil' },
+      { fichier: '3.bin', legende: 'Ma reine' },
+      { fichier: '4.bin', legende: 'Mon trésor' },
+      { fichier: '5.bin', legende: 'Mon sourire' },
+      { fichier: '6.bin', legende: 'Ma merveille' },
+      { fichier: '7.bin', legende: 'Ma joie de vivre' },
+      { fichier: '8.bin', legende: 'Toi, tout simplement' }
+    ];
+
+    /* ---------- Réglages (faciles à ajuster) ---------- */
+    const VITESSE_FRAPPE = 38;       // durée (ms) entre deux lettres
+    const DELAI_FONDU = 600;         // doit correspondre à --duree-fondu (0.6s) dans le CSS
+    const DELAI_AVANT_FRAPPE = 450;  // petite pause après l'apparition de la lettre
+
+    const MOUVEMENT_REDUIT =
+      window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    /* ---------- Éléments de la page ---------- */
+    const ecranAccueil = document.getElementById('ecranAccueil');
+    const ecranMessage = document.getElementById('ecranMessage');
+    const boutonOuvrir = document.getElementById('boutonOuvrir');
+    const zoneTexte = document.getElementById('texteMessage');
+    const curseur = document.getElementById('curseur');
+    const blocFinal = document.getElementById('blocFinal');
+    const ciel = document.getElementById('ciel');
+    const coeursEleves = document.getElementById('coeursEleves');
+    const contenuMessage = document.getElementById('contenuMessage');
+    const souvenirs = document.getElementById('souvenirs');
+    const grilleSouvenirs = document.getElementById('grilleSouvenirs');
+    const indiceSouvenirs = document.getElementById('indiceSouvenirs');
+    const visionneuse = document.getElementById('visionneuse');
+    const visionneuseImage = document.getElementById('visionneuseImage');
+    const visionneuseLegende = document.getElementById('visionneuseLegende');
+    const visionneuseFermer = document.getElementById('visionneuseFermer');
+    const visionneusePrec = document.getElementById('visionneusePrec');
+    const visionneuseSuiv = document.getElementById('visionneuseSuiv');
+
+    /* ---------- État interne ---------- */
+    let minuterieFrappe = null;
+    let frappeEnCours = false;
+    let dejaOuvert = false;
+
+    /* ============================================================
+       DÉCOUPAGE DU MESSAGE EN « VRAIS » CARACTÈRES
+       (pour que les émojis ne soient jamais coupés en deux)
+       ============================================================ */
+    function decouperEnCaracteres(texte) {
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const segmenteur = new Intl.Segmenter('fr', { granularity: 'grapheme' });
+        return Array.from(segmenteur.segment(texte), (morceau) => morceau.segment);
+      }
+      return Array.from(texte);
+    }
+
+    const CARACTERES = decouperEnCaracteres(MESSAGE);
+
+    /* ============================================================
+       DÉCOR — CŒURS QUI FLOTTENT EN ARRIÈRE-PLAN
+       ============================================================ */
+    function creerCoeursFlottants(nombre) {
+      const couleurs = ['#f4c2c2', '#ff9fb2', '#e0455f', '#d4af37', '#f7a8b8'];
+
+      for (let i = 0; i < nombre; i++) {
+        const coeur = document.createElement('span');
+        coeur.className = 'ciel__coeur';
+        coeur.textContent = '♥';
+
+        const duree = 16 + Math.random() * 14; // entre 16 et 30 secondes pour traverser l'écran
+        coeur.style.left = (Math.random() * 100).toFixed(2) + '%';
+        coeur.style.fontSize = (12 + Math.random() * 24).toFixed(1) + 'px';
+        coeur.style.color = couleurs[Math.floor(Math.random() * couleurs.length)];
+        coeur.style.setProperty('--duree', duree.toFixed(1) + 's');
+        coeur.style.setProperty('--retard', (-Math.random() * duree).toFixed(1) + 's');
+        coeur.style.setProperty('--derive', (Math.random() * 140 - 70).toFixed(0) + 'px');
+        coeur.style.setProperty('--rotation', (Math.random() * 60 - 30).toFixed(0) + 'deg');
+        coeur.style.setProperty('--opacite', (0.18 + Math.random() * 0.32).toFixed(2));
+
+        ciel.appendChild(coeur);
+      }
+    }
+
+    /* ============================================================
+       DÉCOR FINAL — PETITS CŒURS QUI S'ÉLÈVENT DEPUIS LE BAS
+       ============================================================ */
+    function lancerPluieDeCoeurs() {
+      if (MOUVEMENT_REDUIT) return;
+
+      const couleurs = ['#f4c2c2', '#ff9fb2', '#e0455f', '#ffd6dc'];
+      let compteur = 0;
+
+      function lancerUnCoeur() {
+        const coeur = document.createElement('span');
+        coeur.className = 'coeur-eleve';
+        coeur.textContent = '♥';
+
+        const duree = 7 + Math.random() * 5; // entre 7 et 12 secondes pour monter
+        coeur.style.left = (Math.random() * 100).toFixed(2) + '%';
+        coeur.style.fontSize = (14 + Math.random() * 22).toFixed(1) + 'px';
+        coeur.style.color = couleurs[Math.floor(Math.random() * couleurs.length)];
+        coeur.style.setProperty('--duree', duree.toFixed(1) + 's');
+        coeur.style.setProperty('--derive', (Math.random() * 120 - 60).toFixed(0) + 'px');
+        coeur.style.setProperty('--rotation', (Math.random() * 50 - 25).toFixed(0) + 'deg');
+        coeur.style.setProperty('--opacite', (0.35 + Math.random() * 0.4).toFixed(2));
+
+        // On retire le cœur de la page une fois qu'il a fini de monter
+        coeur.addEventListener('animationend', () => coeur.remove(), { once: true });
+        coeursEleves.appendChild(coeur);
+      }
+
+      // Une première vague douce...
+      for (let i = 0; i < 6; i++) {
+        setTimeout(lancerUnCoeur, i * 260);
+      }
+
+      // ... puis un filet régulier et discret, qui s'arrête au bout d'une minute environ
+      const filet = setInterval(() => {
+        lancerUnCoeur();
+        compteur++;
+        if (compteur > 30) clearInterval(filet);
+      }, 1100);
+    }
+
+    /* ============================================================
+       NOS SOUVENIRS — POLAROÏDS & VISIONNEUSE PLEIN ÉCRAN
+       ============================================================ */
+    const ANGLES_POLAROID = [-2.4, 1.8, -1.2, 2.2, -1.9, 1.4, -1.6, 2.1];
+    const photosIndisponibles = new Set(); // fichiers introuvables : on les ignore proprement
+    let indexPhotoCourante = -1;
+    let elementFocusAvantVisionneuse = null;
+
+    function construireGalerie() {
+      if (PHOTOS.length === 0) return; // aucune photo : la lettre reste telle quelle
+
+      // La lettre est placée en haut pour que la galerie se déploie dessous sans à-coup
+      contenuMessage.classList.add('message-contenu--avec-souvenirs');
+
+      PHOTOS.forEach((photo, index) => {
+        const item = document.createElement('li');
+        item.className = 'souvenir';
+        item.style.setProperty('--i', index);
+        item.style.setProperty('--angle', ANGLES_POLAROID[index % ANGLES_POLAROID.length] + 'deg');
+
+        const bouton = document.createElement('button');
+        bouton.type = 'button';
+        bouton.className = 'polaroid';
+        bouton.setAttribute('aria-label', 'Agrandir la photo : ' + photo.legende);
+
+        const cadre = document.createElement('span');
+        cadre.className = 'polaroid__photo';
+
+        const image = document.createElement('img');
+        image.src = photo.fichier;
+        image.alt = photo.legende;
+        image.loading = 'lazy';
+        image.decoding = 'async';
+
+        // Si un fichier est introuvable, on retire simplement sa carte
+        image.addEventListener('error', () => {
+          photosIndisponibles.add(index);
+          item.remove();
+          if (grilleSouvenirs.children.length === 0) {
+            souvenirs.hidden = true;
+            indiceSouvenirs.hidden = true;
+            contenuMessage.classList.remove('message-contenu--avec-souvenirs');
+          }
+        });
+
+        const legende = document.createElement('span');
+        legende.className = 'polaroid__legende';
+        legende.textContent = photo.legende;
+
+        cadre.appendChild(image);
+        bouton.appendChild(cadre);
+        bouton.appendChild(legende);
+        bouton.addEventListener('click', () => ouvrirVisionneuse(index));
+        item.appendChild(bouton);
+        grilleSouvenirs.appendChild(item);
+      });
+    }
+
+    function indicesPhotosValides() {
+      const indices = [];
+      for (let i = 0; i < PHOTOS.length; i++) {
+        if (!photosIndisponibles.has(i)) indices.push(i);
+      }
+      return indices;
+    }
+
+    function afficherPhoto(index) {
+      const photo = PHOTOS[index];
+      indexPhotoCourante = index;
+
+      visionneuseImage.src = photo.fichier;
+      visionneuseImage.alt = photo.legende;
+      visionneuseLegende.textContent = photo.legende;
+
+      // Les flèches ne servent que s'il y a au moins deux photos
+      const plusieursPhotos = indicesPhotosValides().length > 1;
+      visionneusePrec.hidden = !plusieursPhotos;
+      visionneuseSuiv.hidden = !plusieursPhotos;
+    }
+
+    function ouvrirVisionneuse(index) {
+      if (photosIndisponibles.has(index)) return;
+
+      elementFocusAvantVisionneuse = document.activeElement;
+      afficherPhoto(index);
+      visionneuse.hidden = false;
+      visionneuseFermer.focus({ preventScroll: true });
+    }
+
+    function fermerVisionneuse() {
+      if (visionneuse.hidden) return;
+
+      visionneuse.hidden = true;
+      visionneuseImage.removeAttribute('src');
+      visionneuseImage.alt = '';
+      indexPhotoCourante = -1;
+
+      // On rend le focus au polaroïd d'où l'on vient
+      if (elementFocusAvantVisionneuse && typeof elementFocusAvantVisionneuse.focus === 'function') {
+        elementFocusAvantVisionneuse.focus({ preventScroll: true });
+      }
+    }
+
+    function changerPhoto(pas) {
+      const indices = indicesPhotosValides();
+      if (indices.length < 2) return;
+
+      const position = indices.indexOf(indexPhotoCourante);
+      const nouvelIndex = indices[(position + pas + indices.length) % indices.length];
+      afficherPhoto(nouvelIndex);
+
+      // Relance la petite animation de fondu sur la nouvelle photo
+      visionneuseImage.classList.remove('visionneuse__image--change');
+      void visionneuseImage.offsetWidth;
+      visionneuseImage.classList.add('visionneuse__image--change');
+    }
+
+    visionneuseFermer.addEventListener('click', fermerVisionneuse);
+    visionneusePrec.addEventListener('click', () => changerPhoto(-1));
+    visionneuseSuiv.addEventListener('click', () => changerPhoto(1));
+
+    // Un clic sur le fond sombre (hors photo et boutons) ferme la visionneuse
+    visionneuse.addEventListener('click', (evenement) => {
+      if (evenement.target === visionneuse) fermerVisionneuse();
+    });
+
+    window.addEventListener('keydown', (evenement) => {
+      if (visionneuse.hidden) return;
+      if (evenement.key === 'Escape') {
+        evenement.preventDefault();
+        fermerVisionneuse();
+      } else if (evenement.key === 'ArrowLeft') {
+        evenement.preventDefault();
+        changerPhoto(-1);
+      } else if (evenement.key === 'ArrowRight') {
+        evenement.preventDefault();
+        changerPhoto(1);
+      }
+    });
+
+    // Le bouton « Voir nos souvenirs » fait défiler doucement jusqu'aux polaroïds
+    indiceSouvenirs.addEventListener('click', () => {
+      souvenirs.scrollIntoView({
+        behavior: MOUVEMENT_REDUIT ? 'auto' : 'smooth',
+        block: 'start'
+      });
+    });
+
+    /* ============================================================
+       MACHINE À ÉCRIRE
+       ============================================================ */
+    function revelerFinal() {
+      frappeEnCours = false;
+      curseur.classList.add('curseur--fini');
+      blocFinal.classList.add('final--visible');
+      blocFinal.setAttribute('aria-hidden', 'false');
+
+      // Les petits cœurs arrivent juste après l'apparition du grand cœur
+      setTimeout(lancerPluieDeCoeurs, 500);
+
+      // Puis, si des photos sont configurées, la galerie se dévoile sous la lettre
+      if (PHOTOS.length - photosIndisponibles.size > 0) {
+        indiceSouvenirs.hidden = false;
+
+        setTimeout(() => {
+          souvenirs.hidden = false;
+        }, 900);
+      }
+    }
+
+    function ecrireLettre(index) {
+      if (index >= CARACTERES.length) {
+        revelerFinal();
+        return;
+      }
+
+      const caractere = CARACTERES[index];
+      zoneTexte.textContent += caractere;
+
+      // Rythme humain : pauses plus longues aux fins de phrase et aux sauts de ligne
+      let delai = VITESSE_FRAPPE + Math.random() * 18;
+      if (caractere === '\n') {
+        delai = 420;
+      } else if ('…!?'.includes(caractere)) {
+        delai = 320;
+      } else if (caractere === '.') {
+        delai = 230;
+      } else if (',;:'.includes(caractere)) {
+        delai = 140;
+      }
+
+      minuterieFrappe = setTimeout(() => ecrireLettre(index + 1), delai);
+    }
+
+    function demarrerFrappe() {
+      frappeEnCours = true;
+      minuterieFrappe = setTimeout(() => ecrireLettre(0), DELAI_AVANT_FRAPPE);
+    }
+
+    // Un clic (ou Entrée / Espace) pendant l'écriture affiche tout immédiatement
+    function toutAfficher() {
+      if (!frappeEnCours) return;
+      clearTimeout(minuterieFrappe);
+      zoneTexte.textContent = MESSAGE;
+      revelerFinal();
+    }
+
+    /* ============================================================
+       ÉTAPE 2 — TRANSITION ACCUEIL ➜ MESSAGE
+       ============================================================ */
+    boutonOuvrir.addEventListener('click', () => {
+      if (dejaOuvert) return; // évite un double déclenchement
+      dejaOuvert = true;
+
+      // 1) L'écran d'accueil s'efface en douceur (fondu de 0.6s)
+      ecranAccueil.classList.add('ecran--cache');
+      ecranAccueil.setAttribute('aria-hidden', 'true');
+
+      // 2) La lettre apparaît en fondu, puis l'écriture commence
+      setTimeout(() => {
+        ecranMessage.classList.remove('ecran--cache');
+        ecranMessage.setAttribute('aria-hidden', 'false');
+        demarrerFrappe();
+      }, DELAI_FONDU);
+    });
+
+    ecranMessage.addEventListener('click', toutAfficher);
+
+    window.addEventListener('keydown', (evenement) => {
+      if (frappeEnCours && (evenement.key === 'Enter' || evenement.key === ' ')) {
+        evenement.preventDefault();
+        toutAfficher();
+      }
+    });
+
+    /* ============================================================
+       DÉMARRAGE
+       ============================================================ */
+    // La clé qui ouvre les photos est la fin du lien (après le #)
+    async function preparerPhotos() {
+      const brut = atob(location.hash.slice(1).replace(/-/g, '+').replace(/_/g, '/'));
+      const cle = await crypto.subtle.importKey(
+        'raw', Uint8Array.from(brut, (c) => c.charCodeAt(0)), 'AES-GCM', false, ['decrypt']);
+      await Promise.all(PHOTOS.map(async (photo) => {
+        const donnees = await (await fetch(photo.fichier)).arrayBuffer();
+        const clair = await crypto.subtle.decrypt(
+          { name: 'AES-GCM', iv: donnees.slice(0, 12) }, cle, donnees.slice(12));
+        photo.fichier = URL.createObjectURL(new Blob([clair], { type: 'image/jpeg' }));
+      }));
+    }
+    preparerPhotos().then(construireGalerie)
+      .catch(() => { PHOTOS.length = 0; }); // lien incomplet : la lettre reste, sans photos
+
+    if (!MOUVEMENT_REDUIT) {
+      // Un peu moins de cœurs sur les petits écrans, pour rester fluide
+      const nombreDeCoeurs = window.innerWidth < 600 ? 12 : 18;
+      creerCoeursFlottants(nombreDeCoeurs);
+    }
+  </script>
+</body>
+</html>

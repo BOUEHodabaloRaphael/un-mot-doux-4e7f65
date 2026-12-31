@@ -977,6 +977,21 @@
       .souvenir { opacity: 1; transform: none; }
       .souvenir--vu .polaroid__photo img { animation: none; }
     }
+
+    /* Diaporama : toutes les photos au même endroit, une seule visible */
+    .souvenirs__grille { grid-template-columns: minmax(0, 1fr); gap: 0; overflow: hidden; padding: 14px 8px; }
+    .souvenirs__grille .souvenir { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden;
+      transform: translateX(70px) scale(.94);
+      transition: opacity 1.1s ease, transform 1.1s ease, visibility 0s 1.1s; }
+    .souvenirs__grille .souvenir.actif { opacity: 1; visibility: visible; transform: none;
+      transition: opacity 1.1s ease, transform 1.1s ease; }
+    .souvenirs__grille .souvenir.sorti { transform: translateX(-70px) scale(.94); }
+    .souvenirs__grille .polaroid { width: min(100%, 420px, 43vh); margin: 0 auto; }
+    .souvenir.actif .polaroid__photo img { animation: rapproche 6s ease-out both; }
+    .diapo { display: flex; justify-content: center; align-items: center; gap: 1rem; padding-bottom: 2rem; }
+    .diapo button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--dore);
+      background: rgba(90,15,30,.8); color: var(--rose-clair); font-size: 1.1rem; cursor: pointer; }
+    .diapo span { min-width: 4ch; font-style: italic; color: var(--rose); }
   </style>
 </head>
 
@@ -1045,6 +1060,12 @@
       <section class="souvenirs" id="souvenirs" aria-label="Nos souvenirs" hidden>
         <h2 class="souvenirs__titre">Toi, dans mes yeux</h2>
         <ul class="souvenirs__grille" id="grilleSouvenirs"></ul>
+        <div class="diapo">
+          <button type="button" id="diapoPrec" aria-label="Photo précédente">‹</button>
+          <button type="button" id="diapoPause" aria-label="Pause ou lecture">❚❚</button>
+          <button type="button" id="diapoSuiv" aria-label="Photo suivante">›</button>
+          <span id="diapoNumero"></span>
+        </div>
       </section>
     </div>
   </section>
@@ -1499,6 +1520,67 @@ Je t'aime, plus que tout. ❤️`;
     });
     musique.addEventListener('play', majSon);
     musique.addEventListener('pause', majSon);
+  
+    /* ---------- Diaporama : les photos défilent toutes seules ---------- */
+    const DUREE_DIAPO = 4500; // temps (ms) passé sur chaque photo
+    let diapoActive = 0;
+    let diapoLance = false;
+    let diapoEnPause = false;
+    let minuterieDiapo = null;
+    const diapoPause = document.getElementById('diapoPause');
+
+    function montrerDiapo(n) {
+      const diapos = grilleSouvenirs.querySelectorAll('.souvenir');
+      if (!diapos.length) return;
+      diapoActive = (n + diapos.length) % diapos.length;
+      diapos.forEach((d, i) => {
+        d.classList.toggle('actif', i === diapoActive);
+        d.classList.toggle('sorti', i < diapoActive);
+      });
+      document.getElementById('diapoNumero').textContent = (diapoActive + 1) + ' / ' + diapos.length;
+    }
+    function programmer() {
+      clearTimeout(minuterieDiapo);
+      if (!diapoLance || diapoEnPause) return;
+      minuterieDiapo = setTimeout(() => {
+        if (visionneuse.hidden) montrerDiapo(diapoActive + 1); // attend si une photo est agrandie
+        programmer();
+      }, DUREE_DIAPO);
+    }
+    function aller(pas) { montrerDiapo(diapoActive + pas); programmer(); }
+    document.getElementById('diapoPrec').addEventListener('click', () => aller(-1));
+    document.getElementById('diapoSuiv').addEventListener('click', () => aller(1));
+    diapoPause.addEventListener('click', () => {
+      diapoEnPause = !diapoEnPause;
+      diapoPause.textContent = diapoEnPause ? '▶' : '❚❚';
+      programmer();
+    });
+    let departDoigt = null;
+    grilleSouvenirs.addEventListener('touchstart', (e) => { departDoigt = e.touches[0].clientX; }, { passive: true });
+    grilleSouvenirs.addEventListener('touchend', (e) => {
+      const ecart = e.changedTouches[0].clientX - departDoigt;
+      if (Math.abs(ecart) > 45) aller(ecart < 0 ? 1 : -1);
+    }, { passive: true });
+
+    // Le défilement commence quand elle arrive sur les photos
+    new IntersectionObserver((entrees) => {
+      if (entrees[0].isIntersecting && !diapoLance) {
+        diapoLance = true;
+        montrerDiapo(0);
+        programmer();
+      }
+    }, { threshold: 0.35 }).observe(souvenirs);
+
+    // Après la lettre, la page descend toute seule vers le diaporama
+    let elleADefile = false;
+    ['touchstart', 'wheel'].forEach((t) => ecranMessage.addEventListener(t, () => {
+      if (blocFinal.classList.contains('final--visible')) elleADefile = true;
+    }, { passive: true }));
+    new MutationObserver((_, obs) => {
+      if (!blocFinal.classList.contains('final--visible')) return;
+      obs.disconnect();
+      setTimeout(() => { if (!elleADefile) souvenirs.scrollIntoView({ behavior: 'smooth' }); }, 6000);
+    }).observe(blocFinal, { attributes: true });
   </script>
 </body>
 </html>

@@ -992,6 +992,25 @@
     .diapo button { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--dore);
       background: rgba(90,15,30,.8); color: var(--rose-clair); font-size: 1.1rem; cursor: pointer; }
     .diapo span { min-width: 4ch; font-style: italic; color: var(--rose); }
+
+    /* Le diaporama couvre tout l'écran ; les photos changent en fondu */
+    .souvenirs { position: fixed; inset: 0; z-index: 5; display: flex; flex-direction: column;
+      overflow-y: auto; padding: 10px; background: radial-gradient(circle at 50% 30%, #5a0f1e, #1a0a0f 75%);
+      opacity: 0; visibility: hidden; transition: opacity 1.4s ease, visibility 0s 1.4s; }
+    .souvenirs.ouvert { opacity: 1; visibility: visible; transition: opacity 1.4s ease; }
+    .souvenirs > :first-child { margin-top: auto; }
+    .souvenirs > :last-child { margin-bottom: auto; }
+    .souvenirs > * { flex-shrink: 0; }
+    .souvenirs .souvenirs__titre { margin: 0; font-size: 2rem; }
+    .souvenirs .souvenirs__grille .souvenir,
+    .souvenirs .souvenirs__grille .souvenir.sorti { transform: none; }
+    .souvenirs .souvenirs__grille .polaroid { width: min(100%, 420px, 40vh); }
+    .souvenirs .polaroid__legende { font-size: 1.5rem; min-height: 2.4rem; }
+    .souvenirs .souvenir__phrase { margin-top: .7rem; font-size: .98rem; line-height: 1.5; }
+    .souvenirs .souvenir__phrase::after { content: none; }
+    .souvenirs .diapo { padding: 0 0 8px; }
+    .souvenirs .diapo button.diapo__lettre { width: auto; height: auto; border: 0; background: none;
+      font-family: var(--serif); font-size: .85rem; font-style: italic; text-decoration: underline; }
   </style>
 </head>
 
@@ -1065,6 +1084,9 @@
           <button type="button" id="diapoPause" aria-label="Pause ou lecture">❚❚</button>
           <button type="button" id="diapoSuiv" aria-label="Photo suivante">›</button>
           <span id="diapoNumero"></span>
+        </div>
+        <div class="diapo">
+          <button type="button" id="diapoFermer" class="diapo__lettre">Relire la lettre</button>
         </div>
       </section>
     </div>
@@ -1522,7 +1544,7 @@ Je t'aime, plus que tout. ❤️`;
     musique.addEventListener('pause', majSon);
   
     /* ---------- Diaporama : les photos défilent toutes seules ---------- */
-    const DUREE_DIAPO = 4500; // temps (ms) passé sur chaque photo
+    const DUREE_DIAPO = 5000; // temps (ms) passé sur chaque photo
     let diapoActive = 0;
     let diapoLance = false;
     let diapoEnPause = false;
@@ -1562,24 +1584,23 @@ Je t'aime, plus que tout. ❤️`;
       if (Math.abs(ecart) > 45) aller(ecart < 0 ? 1 : -1);
     }, { passive: true });
 
-    // Le défilement commence quand elle arrive sur les photos
-    new IntersectionObserver((entrees) => {
-      if (entrees[0].isIntersecting && !diapoLance) {
-        diapoLance = true;
-        montrerDiapo(0);
-        programmer();
-      }
-    }, { threshold: 0.35 }).observe(souvenirs);
-
-    // Après la lettre, la page descend toute seule vers le diaporama
-    let elleADefile = false;
-    ['touchstart', 'wheel'].forEach((t) => ecranMessage.addEventListener(t, () => {
-      if (blocFinal.classList.contains('final--visible')) elleADefile = true;
-    }, { passive: true }));
+    // Plein écran : 5 secondes après la lettre, sans rien avoir à faire défiler
+    function ouvrirDiaporama() {
+      souvenirs.classList.add('ouvert');
+      diapoLance = true;
+      montrerDiapo(diapoActive);
+      programmer();
+    }
+    document.getElementById('diapoFermer').addEventListener('click', () => {
+      souvenirs.classList.remove('ouvert');
+      diapoLance = false;
+      programmer();
+    });
+    indiceSouvenirs.addEventListener('click', ouvrirDiaporama);
     new MutationObserver((_, obs) => {
       if (!blocFinal.classList.contains('final--visible')) return;
       obs.disconnect();
-      setTimeout(() => { if (!elleADefile) souvenirs.scrollIntoView({ behavior: 'smooth' }); }, 6000);
+      setTimeout(ouvrirDiaporama, 5000);
     }).observe(blocFinal, { attributes: true });
   </script>
 </body>

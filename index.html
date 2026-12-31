@@ -952,6 +952,31 @@
         right: 16%;
       }
     }
+
+    /* Les photos, une par une, comme les pages d'une histoire d'amour */
+    .souvenirs__grille { grid-template-columns: minmax(0, 420px); justify-content: center; gap: 4.5rem; }
+    .souvenir { animation: none; opacity: 0; transform: translateY(50px) scale(.94);
+      transition: opacity 1.3s ease, transform 1.3s ease; }
+    .souvenir--vu { opacity: 1; transform: none; }
+    .souvenir .polaroid { padding: 10px 10px 0; border-radius: 999px 999px 18px 18px; transform: none;
+      border: 1px solid var(--dore);
+      background: linear-gradient(160deg, #fff6f4, #f8dcdc);
+      box-shadow: 0 0 0 6px rgba(212,175,55,.12), 0 0 55px rgba(255,143,163,.38), 0 24px 50px rgba(0,0,0,.55); }
+    .souvenir .polaroid__photo { border-radius: 999px 999px 10px 10px; aspect-ratio: 3 / 4; }
+    .souvenir--vu .polaroid__photo img { animation: rapproche 9s ease-in-out infinite alternate; }
+    @keyframes rapproche { from { transform: scale(1); } to { transform: scale(1.07); } }
+    .souvenir .polaroid__legende { font-size: 1.9rem; }
+    .souvenir__phrase { margin: 1.4rem auto 0; max-width: 28ch; font-style: italic;
+      font-size: 1.08rem; line-height: 1.7; color: var(--rose-clair); }
+    .souvenir__phrase::after { content: "♥"; display: block; margin-top: .8rem; color: var(--dore); }
+    .bouton-son { position: fixed; right: 14px; top: max(14px, env(safe-area-inset-top)); z-index: 40;
+      width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--dore);
+      background: rgba(90,15,30,.8); color: var(--rose-clair); font-size: 1.2rem; cursor: pointer; }
+    .visionneuse:not([hidden]) ~ .bouton-son { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .souvenir { opacity: 1; transform: none; }
+      .souvenir--vu .polaroid__photo img { animation: none; }
+    }
   </style>
 </head>
 
@@ -1018,7 +1043,7 @@
 
       <!-- Galerie de polaroïds : remplie par le script à partir de la constante PHOTOS -->
       <section class="souvenirs" id="souvenirs" aria-label="Nos souvenirs" hidden>
-        <h2 class="souvenirs__titre">Nos souvenirs</h2>
+        <h2 class="souvenirs__titre">Toi, dans mes yeux</h2>
         <ul class="souvenirs__grille" id="grilleSouvenirs"></ul>
       </section>
     </div>
@@ -1036,6 +1061,9 @@
     <button class="visionneuse__nav visionneuse__nav--suiv" id="visionneuseSuiv" type="button" aria-label="Photo suivante">›</button>
     <button class="visionneuse__fermer" id="visionneuseFermer" type="button" aria-label="Fermer la photo">×</button>
   </div>
+
+  <audio id="musique" src="musique.mp3" loop preload="auto"></audio>
+  <button class="bouton-son" id="boutonSon" type="button" aria-label="Couper ou remettre la musique" hidden>🎵</button>
 
   <script>
     'use strict';
@@ -1067,14 +1095,14 @@ Je t'aime, plus que tout. ❤️`;
        Si la liste est vide, la galerie n'apparaît pas du tout.
        ============================================================ */
     const PHOTOS = [
-      { fichier: '1.bin', legende: 'Toi et moi, pour la vie' },
-      { fichier: '2.bin', legende: 'Mon soleil' },
-      { fichier: '3.bin', legende: 'Ma reine' },
-      { fichier: '4.bin', legende: 'Mon trésor' },
-      { fichier: '5.bin', legende: 'Mon sourire' },
-      { fichier: '6.bin', legende: 'Ma merveille' },
-      { fichier: '7.bin', legende: 'Ma joie de vivre' },
-      { fichier: '8.bin', legende: 'Toi, tout simplement' }
+      { fichier: '1.bin', legende: 'Toi et moi, pour la vie', phrase: "Deux cœurs, une seule histoire : la nôtre." },
+      { fichier: '2.bin', legende: 'Mon soleil', phrase: "Quand tu arrives, tout s'illumine autour de moi." },
+      { fichier: '3.bin', legende: 'Ma reine', phrase: "Tu portes la beauté comme une couronne. Ma reine, à jamais." },
+      { fichier: '4.bin', legende: 'Mon trésor', phrase: "De tout ce que la vie m'a offert, tu es le plus précieux." },
+      { fichier: '5.bin', legende: 'Mon sourire', phrase: "Ton sourire est l'endroit où j'aime me reposer." },
+      { fichier: '6.bin', legende: 'Ma merveille', phrase: "Je te regarde, et je tombe amoureux encore une fois." },
+      { fichier: '7.bin', legende: 'Ma joie de vivre', phrase: "Avec toi, même les jours ordinaires ont envie de danser." },
+      { fichier: '8.bin', legende: 'Toi, tout simplement', phrase: "Pas besoin de décor : toi, et mon cœur a tout." }
     ];
 
     /* ---------- Réglages (faciles à ajuster) ---------- */
@@ -1244,6 +1272,14 @@ Je t'aime, plus que tout. ❤️`;
         bouton.appendChild(legende);
         bouton.addEventListener('click', () => ouvrirVisionneuse(index));
         item.appendChild(bouton);
+        const phrase = document.createElement('p');
+        phrase.className = 'souvenir__phrase';
+        phrase.textContent = photo.phrase;
+        item.appendChild(phrase);
+        // La photo se dévoile quand on arrive dessus
+        new IntersectionObserver((e, obs) => {
+          if (e[0].isIntersecting) { item.classList.add('souvenir--vu'); obs.disconnect(); }
+        }, { threshold: 0.2 }).observe(item);
         grilleSouvenirs.appendChild(item);
       });
     }
@@ -1448,6 +1484,21 @@ Je t'aime, plus que tout. ❤️`;
       const nombreDeCoeurs = window.innerWidth < 600 ? 12 : 18;
       creerCoeursFlottants(nombreDeCoeurs);
     }
+  
+    /* ---------- Musique : elle démarre quand elle touche le bouton ---------- */
+    const musique = document.getElementById('musique');
+    const boutonSon = document.getElementById('boutonSon');
+    const majSon = () => { boutonSon.textContent = musique.paused ? '🔇' : '🎵'; };
+    boutonOuvrir.addEventListener('click', () => {
+      boutonSon.hidden = false;
+      musique.volume = 0.7;
+      musique.play().catch(majSon);
+    }, { once: true });
+    boutonSon.addEventListener('click', () => {
+      if (musique.paused) musique.play().catch(majSon); else musique.pause();
+    });
+    musique.addEventListener('play', majSon);
+    musique.addEventListener('pause', majSon);
   </script>
 </body>
 </html>
